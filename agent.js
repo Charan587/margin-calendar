@@ -1,9 +1,9 @@
 /* ══════════════════════════════════════════════════════════
    THE AGENT
    The tool loop runs HERE, in the browser, because the tools
-   mutate calendar state that only the browser holds. The node
-   server is a stateless proxy — it owns the API key and does
-   one messages.create per round, nothing else.
+   mutate calendar state that only the browser holds. The FastAPI
+   backend is a stateless proxy — it owns the API key and does one
+   messages.create per round, nothing else.
 
    With no key configured the command bar falls back to a small
    deterministic parser so the prototype still demos offline.
@@ -123,7 +123,7 @@ Rules:
 
 /* ── is a key configured? ─────────────────────────────────── */
 let live = false;
-fetch("/api/health")
+fetch("api/health")
   .then(r => r.json())
   .then(h => {
     live = !!h.ready;
@@ -134,7 +134,7 @@ fetch("/api/health")
 
 /* ── one round against the proxy ──────────────────────────── */
 async function round(messages) {
-  const res = await fetch("/api/agent", {
+  const res = await fetch("api/agent", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ system: SYSTEM, messages, tools: WIRE_TOOLS }),

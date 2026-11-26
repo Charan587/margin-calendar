@@ -5,10 +5,18 @@
 Google Calendar case study — working prototype + thought process.
 
 ```bash
-npm install
 cp .env.example .env     # add your ANTHROPIC_API_KEY
-npm start                # → http://localhost:5173
+./run.sh                 # → http://localhost:5173
 ```
+
+<details><summary>or by hand</summary>
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 5173
+```
+</details>
 
 The app runs without a key. The brief, the cost arithmetic, the one-click
 actions and undo all work offline; only the natural-language command bar
@@ -191,7 +199,9 @@ rather than just saying no.
 ## 8. How it's built
 
 ```
-server.mjs          static host + a stateless proxy to the Claude API
+main.py             FastAPI: static host + a stateless proxy to the Claude API
+requirements.txt
+run.sh              venv, deps, serve — one command
 public/
   index.html        the shell
   styles.css        one token system, light + dark
@@ -201,9 +211,19 @@ public/
 
 **The agent loop runs in the browser, not the server.** Its tools mutate
 calendar state that only the browser holds, so the browser owns the loop and
-`server.mjs` does exactly one thing per request: forward a `messages.create`
-call with the key attached and hand back the raw response. The server is
-stateless and holds no calendar.
+`main.py` does exactly one thing per request: forward a `messages.create` call
+with the key attached and hand back the raw response. The backend is stateless
+and holds no calendar — which also means it scales flat and any instance can
+serve any turn.
+
+This is why the SDK's tool runner isn't used: its `run()` callbacks would
+execute server-side, where there is no calendar to mutate.
+
+| Route | |
+|---|---|
+| `GET /api/health` | whether a key is configured — drives the fallback |
+| `POST /api/agent` | one round: system + messages + tools in, raw blocks out |
+| `/*` | the static app |
 
 Six tools, and the model chooses which to call:
 
@@ -220,6 +240,9 @@ Model: `claude-opus-5` with adaptive thinking at `effort: "low"` — low effort
 buys fewer, more consolidated tool calls and terser confirmations, which is
 exactly the register this UI wants. Override with `ANTHROPIC_MODEL`.
 
+Async throughout (`AsyncAnthropic`), since every request is I/O-bound on the
+model and a sync client would pin a worker for the length of the call.
+
 ### Try it in this order
 
 1. Read the brief, top right. It is **computed from live state**, not
@@ -233,6 +256,6 @@ exactly the register this UI wants. Override with `ANTHROPIC_MODEL`.
 The offline path is tested end to end. The **live agent path is written from
 the current API docs but has not been run against the API** — there were no
 credentials on the build machine. Add a key and the first command will exercise
-it; if the request shape needs a tweak it will be in `server.mjs`, one call.
+it; if the request shape needs a tweak it is one call in `main.py`.
 
 The demo week is fictional. The arithmetic is not.

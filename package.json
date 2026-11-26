@@ -1,0 +1,13 @@
+{
+  "name": "margin-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An AI-native calendar that holds your quarter's mandate and defends it. Google Calendar case study.",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --watch --env-file-if-exists=.env server.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "@anthropic-ai/sdk": "^0.74.0" }
+}

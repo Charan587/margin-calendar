@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin — a calendar that argues back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <h1>Margin</h1>
+      <span class="tag">a calendar that argues back</span>
+    </div>
+    <div class="whoami">
+      <b>Maya Sridhar</b> · VP Product, Northwind<br>
+      Week of 30 November 2026
+    </div>
+  </header>
+
+  <!-- the mandate: what the calendar is measured against -->
+  <section class="mandate">
+    <div>
+      <div class="mandate-label">This quarter is for</div>
+      <div class="goals" id="goals"></div>
+    </div>
+    <div class="metric">
+      <div class="mandate-label">Serving the mandate</div>
+      <div class="big" id="alignNum">—</div>
+      <div class="bar"><i id="alignBar" style="width:0%"></i></div>
+      <div class="sub" id="alignSub">of committed hours</div>
+    </div>
+    <div class="metric">
+      <div class="mandate-label">Given back this week</div>
+      <div class="big moss" id="reclaimed">0h</div>
+      <div class="sub" id="reclaimedSub">nothing yet — act on the brief</div>
+    </div>
+  </section>
+
+  <div class="body">
+    <!-- week grid -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Your week</h2>
+        <span class="note" id="weekNote"></span>
+      </div>
+      <div class="grid-scroll">
+        <div class="grid">
+          <div class="grid-days" id="dayHead"></div>
+          <div class="grid-body" id="gridBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the agent -->
+    <aside class="rail">
+      <section class="panel brief">
+        <div class="panel-head">
+          <h2>What I noticed</h2>
+          <span class="note" id="briefCount"></span>
+        </div>
+        <p class="brief-intro" id="briefIntro"></p>
+        <div id="cards"></div>
+      </section>
+
+      <section class="panel cmd">
+        <div class="panel-head">
+          <h2>Tell me what to do</h2>
+          <span class="note" id="cmdState">plain English</span>
+        </div>
+        <div class="log" id="log"></div>
+        <div class="cmd-row">
+          <input id="cmdInput" type="text" autocomplete="off"
+                 placeholder="Move my Thursday 1:1 to Friday morning">
+          <button class="btn" id="cmdSend" type="button">Send</button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </section>
+    </aside>
+  </div>
+
+  <p class="foot">
+    Prototype · the week below is fictional, the reasoning is not.<br>
+    Inside Claude the command bar runs on the real model with write access to this calendar.
+  </p>
+</div>
+
+<div id="sheetHost"></div>
+<div id="toastHost"></div>
+
+<script src="/app.js"></script>
+<script src="/agent.js"></script>
+</body>
+</html>
